@@ -1,8 +1,7 @@
 # omegaUp Public Courses on GitHub
 
 This repository hosts **omegaUp’s Public Courses**, managed through GitHub to enable open collaboration.  
-Contributors can suggest improvements via **pull requests**, and GitHub Actions will validate and deploy changes to [omegaUp.com](https://omegaup.com).
-
+Contributors can suggest improvements via **pull requests**. GitHub Actions automatically validate and deploy approved changes to [omegaUp.com](https://omegaup.com).
 ---
 
 ## Documentation
@@ -27,7 +26,7 @@ It covers setup, workflows, contribution guidelines, and detailed instructions.
 1. [Getting Started](./DOCUMENTATION.md#getting-started)  
 2. [Syncing Content](./DOCUMENTATION.md#syncing-content-from-omegaupcom-to-this-repository)  
 3. [Modifying Problems](./DOCUMENTATION.md#modifying-existing-problems-content)  
-4. [Adding/Removing Problems](./DOCUMENTATION.md#adding-or-removing-problems-to-the-couse)  
+4. [Adding/Removing Problems](./DOCUMENTATION.md#adding-or-removing-problems-to-the-course)    
 5. [Contributing](./DOCUMENTATION.md#contributing)  
  
 
@@ -35,4 +34,4 @@ It covers setup, workflows, contribution guidelines, and detailed instructions.
 
 ## License
 
-This project is licensed under the [License](LICENSE).
+This project is licensed under the terms described in the [LICENSE](LICENSE) file.

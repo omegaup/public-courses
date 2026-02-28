@@ -34,7 +34,7 @@ This directory contains GitHub-specific files, such as issue and pull request te
 
 ### `Courses Folder`
 
-This folder contains the omegaUp's Public Courses. The folers inside the  `Courses` folder are named by their aliases.
+This folder contains the omegaUp's Public Courses. The folders inside the  `Courses` folder are named by their aliases.
 Each `course-alias` folder contains a `course_settings.json` file and a list of `assignment-alias` folders them each assignment contains a list of `problem-alias` folder in them,
 now each of the `problem-alias` is the extracted zip of the actual problem which we download from omegaup.com.
 
@@ -93,11 +93,11 @@ pipenv install
 The github actions are configured to push the latest content whenever some changes are pushed in the `sync-course` branch only.
 
 **Adding the required courses**:
-In the ```download_and_sync_courses.py``` file, add the course to the existing list of courese in ```COURSE_ALIASES``` array.
+In the ```download_and_sync_courses.py``` file, add the course to the existing list of courses in ```COURSE_ALIASES``` array.
 
 
 **For Admin:**
-If a admin want to sync the content from omegaup.com to course github repo, they can run the following commands:
+If an admin want to sync the content from omegaup.com to course github repo, they can run the following commands:
 1. Checkout to the branch `sync-course`:
 ```
 git checkout sync-course
@@ -117,7 +117,7 @@ This will push the changes to sync-course branch, now the github action `Sync Co
  - ```-force``` flag is required to push the changes to the `sync-course` branch as we are resetting the branch to main branch and hence the history of the `sync-course` branch will be different from the remote `sync-course` branch.
 
 **For Contributors:**
-If a contributor want to request syncing of content from the omegaup.com to the course repo in the github, they can raise a pr to targetting the `sync-course` branch with the changes in the `sync-course.json` file to keep a log of the sync request. Once the pr gets merged the `sync-courses` branch will have the a commit made by Github Actions bot containg the latest content from omegaup.com.
+If a contributor wants to request syncing of content from the omegaup.com to the course repo in the github, they can raise a pr to targeting the `sync-course` branch with the changes in the `sync-course.json` file to keep a log of the sync request. Once the pr gets merged the `sync-courses` branch will have the a commit made by Github Actions bot containing the latest content from omegaup.com.
 
 ## Modifying existing Problems Content
 
@@ -127,22 +127,22 @@ If you want to modify the content of an existing problem in the course (eg: typo
 **For Contributors:**
 If you want to request a change in the content of an existing problem in the course (eg: typo fixes, test case addition etc), you can raise a pull request with the changes to the `main` branch.
 
-## Adding or removing problems to the Couse:
+## Adding or Removing Problems to the Course:
 The github actions are configured to add/remove the problems from the course on omegaup.com only when changes are pushed to the `modify-assignments` branch.
 
-**IMPORTANT** - If you want to add a problem to the course and you want to have the problem contents to be in the repective course's assignment folder in the github repo as well then  admin permissions need to be provided for that problem for the user - `CourseBot`
+**IMPORTANT** - If you want to add a problem to the course and you want to have the problem contents to be in the respective course's assignment folder in the github repo as well then  admin permissions need to be provided for that problem for the user - `CourseBot`
 
 **For Admin:**
-If a admin wants to add/remove problem from the course they should do the following step:
+If an admin wants to add/remove problem from the course they should do the following step:
 1. Checkout to the branch `modify-assignments`:
 ```
 git checkout modify-assignments
 ```
-1. Reset the branch with the main branch:
+2. Reset the branch with the main branch:
 ```
 git reset --hard origin/main
 ```
-1. Update the `adding_removing_problems.json` by adding the details of the problems, eg:
+3. Update the `adding_removing_problems.json` by adding the details of the problems, eg:
 ```
 {
     "add_problem":[
@@ -153,10 +153,11 @@ git reset --hard origin/main
             "points": 100
         }
     ],
-    "remove_problem":[
+    "remove_problem": [
+        {
             "course_alias": "omi-public-course",
             "assignment_alias": "practice",
-            "problem_alias": "Contest-Start",
+            "problem_alias": "Contest-Start"
         }
     ]
 }
@@ -182,10 +183,11 @@ If a contributor wants to request a problem to be added or removed then they can
             "points": 100
         }
     ],
-    "remove_problem":[
+    "remove_problem": [
+        {
             "course_alias": "omi-public-course",
             "assignment_alias": "practice",
-            "problem_alias": "Contest-Start",
+            "problem_alias": "Contest-Start"
         }
     ]
 }

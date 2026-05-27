@@ -12,8 +12,8 @@ import re
 import sys
 import subprocess
 import logging
-from pathlib import Path
 from typing import List
+from collections import Counter
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 LOG = logging.getLogger(__name__)
@@ -58,6 +58,42 @@ def load_problems_from_json(repo_root: str) -> List[dict]:
         data = json.load(f)
 
     return data.get("problems", [])
+
+
+def validate_problem_entries(problems: List[dict]) -> List[str]:
+    """Validate problems.json structure and detect duplicates."""
+    errors = []
+
+    paths = []
+
+    for idx, problem in enumerate(problems):
+        if not isinstance(problem, dict):
+            errors.append(f"Entry #{idx} is not an object")
+            continue
+
+        if "path" not in problem:
+            errors.append(f"Entry #{idx} missing 'path'")
+            continue
+
+        if not isinstance(problem["path"], str):
+            errors.append(f"Entry #{idx} has invalid 'path'")
+            continue
+
+        if not problem["path"].strip():
+            errors.append(f"Entry #{idx} has empty 'path'")
+            continue
+
+        paths.append(problem["path"])
+
+    duplicates = [
+        path for path, count in Counter(paths).items()
+        if count > 1
+    ]
+
+    for duplicate in duplicates:
+        errors.append(f"Duplicate problem path: {duplicate}")
+
+    return errors
 
 
 def validate_markdown_files(
@@ -163,6 +199,15 @@ def main():
         # Load problems from problems.json
         problems = load_problems_from_json(repo_root)
         LOG.info(f"Found {len(problems)} problems in problems.json")
+
+        # Validate problems.json entries
+        entry_errors = validate_problem_entries(problems)
+
+        if entry_errors:
+            LOG.error("\n❌ Invalid problems.json entries found:")
+            for error in entry_errors:
+                LOG.error(f"   • {error}")
+            sys.exit(1)
 
         if not problems:
             LOG.error("❌ No problems found in problems.json")
